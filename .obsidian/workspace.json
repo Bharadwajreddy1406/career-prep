@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "da902fb51a0e321e",
+        "id": "38215cf566118ea8",
         "type": "tabs",
         "children": [
           {
-            "id": "4e26a041a434d9b5",
+            "id": "41f791c26811d63d",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -16,51 +16,8 @@
               "icon": "lucide-git-fork",
               "title": "Graph view"
             }
-          },
-          {
-            "id": "2e621c4353df16fe",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Concepts and Resources/Concepts on Everything.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Concepts on Everything"
-            }
-          },
-          {
-            "id": "41175a1f3123c9d8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Concepts and Resources/Human In the Loop/HITL.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "HITL"
-            }
-          },
-          {
-            "id": "73d195439bb9539d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Concepts and Resources/Human In the Loop/Interrupts.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Interrupts"
-            }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -207,10 +164,36 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "73d195439bb9539d",
+  "active": "41f791c26811d63d",
   "lastOpenFiles": [
-    "Concepts and Resources/Human In the Loop/HITL.md",
+    "README.md.tmp.2182368.72c2e285471a",
+    "README.md.tmp.2182368.151398443a08",
+    "AI Agents/AI Agents.md.tmp.2182368.71cc3890db62",
+    "AI Agents/AI Agents.md.tmp.2182368.0947be34b028",
+    "OTEL Tracing Observability/Observability.md.tmp.2182368.21a8bb378870",
+    "Python/Python.md",
+    "Python/Python.md.tmp.2182368.153fc594e6b0",
+    "Python/Tooling/uv - Python Package Manager.md",
+    "Python/Concepts/Async IO.md",
+    "Python/Concepts/Decorators.md",
+    "Python/Tooling",
+    "Python/Concepts",
+    "Python",
+    "Concepts and Resources/Books/src.md",
+    "Java/Coding Problems/Toggle Sequence (Wiggle Sequence).md",
+    "Java/Java.md",
+    "Leetcode/TOPICS/Binary Search Tree.md",
+    "Leetcode/LEETCODE 🤖.md",
+    "Agent Poc/Strands AWS/Notes from Documentation.md",
+    "Agent Poc/Strands AWS/AWS Agent Core & Strands.md",
+    "Agent Poc/Strands AWS/LLM flow in strands.canvas",
+    "Agent Poc/Strands AWS/Python Project Setup with Strands.md",
+    "Agent Poc/Strands AWS/Strands - AWS.md",
+    "Agent Poc/Resources.md",
+    "Agent Poc/Agent PoC's.md",
+    "Agent Poc/Helix architecture version 1.0.canvas",
     "Concepts and Resources/Concepts on Everything.md",
+    "Concepts and Resources/Human In the Loop/HITL.md",
     "Concepts and Resources/Human In the Loop/Interrupts.md",
     "OTEL Tracing Observability/Decorators.md",
     "Concepts and Resources/Human In the Loop",
@@ -221,32 +204,6 @@
     "Leetcode/TOPICS/ARRAYS.md",
     "Leetcode/TOPICS/Prefix sum.md",
     "Leetcode/347 - Top K Frequent Elements.md",
-    "Leetcode/560 Subarray Sum Equals K.md",
-    "Concepts and Resources/Async IO.md",
-    "Agent Poc/Strands AWS/Python Project Setup with Strands.md",
-    "Agent Poc/Strands AWS/LLM flow in strands.canvas",
-    "Agent Poc/Strands AWS/AWS Agent Core & Strands.md",
-    "Agent Poc/Strands AWS/Notes from Documentation.md",
-    "Only Java Here/java_progs/19 _Youth Festival.md",
-    "Only Java Here/java_progs/18 _TrieExample.java",
-    "Only Java Here/java_progs/17 _Toggle Sequence (Wiggle Sequence).md",
-    "Only Java Here/java_progs/16 _Sushi Conveyer belt.md",
-    "Only Java Here/java_progs/15 _Spirit Bottles.md",
-    "Only Java Here/java_progs/14 _SegmentTree.java",
-    "Only Java Here/java_progs/13 _Robot Signal.md",
-    "Only Java Here/java_progs/12 _Most Frequent Dishes (With Trie).md",
-    "Only Java Here/java_progs/11 _Minimum suffix flips to reach final state.md",
-    "Only Java Here/java_progs/10 _Maximum Items That Can Be Delivered into Building Rooms.md",
-    "Only Java Here/java_progs/09 _Java programs in FS.md",
-    "Only Java Here/java_progs/08 _Finding numbers sum up to K in 2 BST's.md",
-    "Only Java Here/java_progs/07 _Find the 2 numbers with occurrence as 1.md",
-    "Only Java Here/java_progs/05 _DSU1.java",
-    "Only Java Here/Quizzes/12 _s3quiz.pdf",
-    "Only Java Here/Quizzes/11 _QuizStream.pdf",
-    "Only Java Here/Quizzes/10 _transformer.pdf",
-    "Only Java Here/Quizzes/09 _Quizcyber.pdf",
-    "Only Java Here/Quizzes/08 _parallel_progs.pdf",
-    "Agent Poc/Helix architecture version 1.0.canvas",
     "shared_Images/851.png",
     "shared_Images/Trie.png",
     "Pasted image 20250422214134.png",

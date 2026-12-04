@@ -1,5 +1,0 @@
-[[OCA]]
-[[COLLECTIONS]]
-[[EXCEPTIONS]]
-[[OOPS]]
-[[Java programs in FS]]

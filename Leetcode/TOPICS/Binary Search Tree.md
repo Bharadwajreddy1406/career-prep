@@ -1,1 +1,1 @@
-[[Finding numbers sum up to K in 2 BST's]]
+[[Pair Sum to K Across Two BSTs|Finding numbers sum up to K in 2 BST's]]

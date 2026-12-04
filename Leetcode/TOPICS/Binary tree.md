@@ -1,4 +1,4 @@
-[[Building Tree with Inorder and PreOrder]]
+[[Build Tree from Inorder and Preorder|Building Tree with Inorder and PreOrder]]
 [[94 Inorder Traversal]]
 [[100 Same Tree]]
 [[106. Construct Binary Tree from Inorder and Postorder Traversal]]
