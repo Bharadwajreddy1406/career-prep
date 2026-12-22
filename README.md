@@ -18,6 +18,7 @@ This is my personal Obsidian vault. It holds what I learn, what I practise, and 
 | `Go Lang` | `Go.md` | Notes from learning Go. |
 | `Concepts and Resources` | `Concepts on Everything.md` | General concepts, such as human-in-the-loop and LLM rate limits. |
 | `OTEL Tracing Observability` | `Observability.md` | Notes on OpenTelemetry tracing. |
+| `Setting Up Nginx, Certbot in Ec2` | `Setting Up Nginx, Certbot in Ec2.md` | A runbook and concepts for serving apps behind nginx with HTTPS on EC2. |
 | `shared_Images` | (none) | Images used by notes across the vault. |
 
 ## Rules for adding notes

@@ -5,531 +5,272 @@ tags:
 type: note
 ---
 
----
+# uv - Python Package Manager
 
-## Commands Cheatsheet
----
-If building production-grade Python applications (especially AI applications), `uv` is much more than a faster `pip`. It's effectively a replacement for:
+**uv** is a fast tool from Astral that manages Python versions, virtual environments and packages for a project. One tool replaces:
 
-- `pip`
-    
-- `pip-tools`
-    
-- `virtualenv`
-    
-- `venv`
-    
-- `pyenv` (partially)
-    
-- `pipx` (partially)
-    
+- `pip` and `pip-tools`
+- `virtualenv` and `venv`
+- `pyenv` (partly) and `pipx` (partly)
 - even parts of `poetry`
-    
 
-The biggest mistake most people make is using it like:
-
-```bash
-uv pip install requests
-```
-
-That's basically using a Ferrari to drive in first gear.
+**The big idea:** don't use it as a faster `pip` (`uv pip install requests`). That works, but it skips uv's project features. Use `uv add`, `uv sync` and `uv run`, so your dependency files stay correct by themselves.
 
 ---
 
-# 1. Installing Python
+## Key terms
 
-Never install Python manually again.
-
-```bash
-uv python install 3.13
-uv python install 3.12
-uv python install 3.11
-```
-
-List installed versions
-
-```bash
-uv python list
-```
-
-Use one
-
-```bash
-uv python pin 3.12
-```
-
-This creates
-
-```
-.python-version
-```
-
-similar to pyenv.
+| Term | Meaning |
+| --- | --- |
+| **Virtual environment** (`.venv`) | A private folder of packages for one project, so projects don't clash. |
+| **`pyproject.toml`** | The project's settings file. It lists the dependencies you asked for. |
+| **Lock file** (`uv.lock`) | The exact version of *every* package, including dependencies of dependencies. Commit it so everyone gets the same versions. |
+| **Dependency** | A package your code needs, such as `requests`. |
+| **Dev dependency** | Needed only while developing, such as `pytest` or `ruff`. |
 
 ---
 
-# 2. Creating a Project
-
-Instead of
+## 1. Python versions
 
 ```bash
-python -m venv .venv
-pip install ...
+uv python install 3.12        # download and install a Python version
+uv python list                # show installed and downloadable versions
+uv python pin 3.12            # use 3.12 in this project
 ```
 
-do
+**Output of `uv python pin 3.12`:**
+
+```
+Pinned `.python-version` to `3.12`
+```
+
+It writes a `.python-version` file, the same idea as pyenv.
+
+---
+
+## 2. Create a project
 
 ```bash
-uv init
+uv init my_project            # or `uv init` inside an existing folder
 ```
 
-or
-
-```bash
-uv init my_project
-```
-
-You'll get
+**Output:**
 
 ```
-pyproject.toml
+Initialized project `my_project` at `/home/you/my_project`
+```
 
-README.md
+**Files created:**
 
-src/
-
+```
+.git/
 .gitignore
+.python-version
+main.py
+pyproject.toml
+README.md
 ```
 
-already configured.
+A plain `uv init` makes an **app** with `main.py`. For a `src/` layout, use `uv init --lib` (a library) or `uv init --package` (an installable app).
 
 ---
 
-# 3. Creating Virtual Environments
+## 3. Virtual environments
 
-Create
-
-```bash
-uv venv
-```
-
-Specific Python
+You rarely need these, because `uv run` and `uv sync` create `.venv` for you.
 
 ```bash
-uv venv --python 3.12
-```
-
-Activate
-
-Linux
-
-```bash
-source .venv/bin/activate
-```
-
-Windows
-
-```powershell
-.venv\Scripts\activate
+uv venv                       # create .venv
+uv venv --python 3.12         # with a specific Python
+source .venv/bin/activate     # Linux / macOS
+.venv\Scripts\activate        # Windows (PowerShell)
 ```
 
 ---
 
-# 4. Adding Packages
-
-Instead of
+## 4. Add and remove packages
 
 ```bash
-pip install fastapi
+uv add requests                       # one package
+uv add fastapi sqlalchemy openai      # several
+uv add --dev pytest ruff mypy         # dev only (same as --group dev)
+uv add --group ai openai              # a named group
+uv sync --group ai                    # install that group too
+uv remove requests
 ```
 
-use
+`uv add` does three things: it installs the package, adds it to `pyproject.toml`, and updates `uv.lock`. You no longer edit `requirements.txt` by hand.
+
+**Output of `uv add requests`:**
+
+```
+Resolved 6 packages in 411ms
+Installed 5 packages in 13ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + idna==3.22
+ + requests==2.34.2
+ + urllib3==2.8.1
+```
+
+**From other places:**
 
 ```bash
-uv add fastapi
+uv add -r requirements.txt                                  # import an old requirements file
+uv add git+https://github.com/astral-sh/ruff                # from Git
+uv add git+https://github.com/encode/httpx --branch master  # a specific branch (also --tag, --rev)
+uv add --editable ./libs/common                             # a local package, editable
 ```
 
-This automatically
-
-- installs
-    
-- updates pyproject.toml
-    
-- updates uv.lock
-    
-
-No more requirements.txt editing.
+**Editable** means code changes in that folder take effect without reinstalling. It's the uv version of `pip install -e`. Your *own* project, if it's a package (`--lib` / `--package`), is installed editable by `uv sync` automatically.
 
 ---
 
-Multiple packages
+## 5. Sync and lock
 
 ```bash
-uv add fastapi sqlalchemy openai
+uv sync                       # install exactly what uv.lock says
+uv sync --locked              # CI: fail if uv.lock is out of date with pyproject.toml
+uv sync --frozen              # install from uv.lock as is, without checking it
+uv lock                       # (re)create uv.lock
+uv lock --upgrade             # upgrade everything within your version limits
+uv lock --upgrade-package openai   # upgrade one package
 ```
 
----
+`uv sync` replaces `pip install -r requirements.txt`.
 
-Development dependencies
+**Upgrade one package and install it:**
 
 ```bash
-uv add --dev pytest
-```
-
-or
-
-```bash
-uv add --dev black ruff mypy
-```
-
----
-
-Optional groups
-
-```bash
-uv add --group ai openai
-```
-
-Then
-
-```bash
-uv sync --group ai
-```
-
-Very useful for large repos.
-
----
-
-# 5. Removing Packages
-
-```bash
-uv remove fastapi
-```
-
-Updates everything automatically.
-
----
-
-# 6. Syncing Dependencies
-
-Instead of
-
-```bash
-pip install -r requirements.txt
-```
-
-do
-
-```bash
-uv sync
-```
-
-This installs exactly what's in
-
-```
-uv.lock
+uv add openai --upgrade-package openai
 ```
 
 ---
 
-Production deployment
+## 6. Run things
 
 ```bash
-uv sync --frozen
-```
-
-Equivalent to
-
-> Don't change anything.
-
-Perfect for CI.
-
----
-
-# 7. Lock File
-
-Generate
-
-```bash
-uv lock
-```
-
-Update
-
-```bash
-uv lock --upgrade
-```
-
-Update one package
-
-```bash
-uv lock --upgrade-package openai
-```
-
----
-
-# 8. Running Programs
-
-Instead of
-
-```bash
-python app.py
-```
-
-use
-
-```bash
-uv run app.py
-```
-
-It automatically
-
-- activates environment
-    
-- picks correct Python
-    
-- installs missing deps if necessary
-    
-
----
-
-Run module
-
-```bash
-uv run -m mypackage
-```
-
----
-
-Run command
-
-```bash
-uv run pytest
-```
-
-or
-
-```bash
+uv run app.py                 # run a script
+uv run -m mypackage           # run a module
+uv run pytest                 # run a tool from the project
 uv run ruff check .
+uv run --python 3.13 app.py   # try another Python, no switching
 ```
 
-No activation needed.
+`uv run` picks the right Python, makes sure `.venv` matches the lock file (installing anything missing), and runs the command. You don't need to activate anything.
+
+**Example:** in a fresh `uv init` project:
+
+```bash
+uv run main.py
+```
+
+```
+Hello from my_project!
+```
 
 ---
 
-# 9. Temporary Tools
-
-Need black once?
-
-Instead of
+## 7. One-off and installed tools
 
 ```bash
-pip install black
-```
-
-do
-
-```bash
-uvx black .
-```
-
-Need
-
-```
-httpie
-```
-
-```bash
-uvx http
-```
-
-Need
-
-```
-cookiecutter
-```
-
-```bash
+uvx black .                   # run a tool once, in a temporary environment
+uvx ruff --version
+uvx --from httpie http --version   # when the command name differs from the package name
 uvx cookiecutter
-```
-
-No installation.
-
-Runs in temporary environment.
-
----
-
-# 10. Installing CLI Applications
-
-Instead of
-
-```bash
-pip install --user ruff
-```
-
-do
-
-```bash
-uv tool install ruff
-```
-
-Upgrade
-
-```bash
+uv tool install ruff          # install a CLI tool permanently (like pipx)
 uv tool upgrade ruff
-```
-
-List
-
-```bash
 uv tool list
-```
-
-Remove
-
-```bash
 uv tool uninstall ruff
 ```
 
+**Output of `uvx --from httpie http --version`:**
+
+```
+3.2.4
+```
+
 ---
 
-# 11. Export Requirements
+## 8. Export to requirements.txt
 
-If someone still wants requirements.txt
+For tools or people who still want `requirements.txt`:
 
 ```bash
 uv export > requirements.txt
-```
-
-Without hashes
-
-```bash
 uv export --no-hashes > requirements.txt
 ```
 
----
+**Output (start of file):**
 
-# 12. Import Existing Requirements
-
-Existing project
-
-```bash
-uv add -r requirements.txt
+```
+# This file was autogenerated by uv via the following command:
+#    uv export --no-hashes
+certifi==2026.11.20
+    # via requests
 ```
 
 ---
 
-# 13. Install From Git
-
-```bash
-uv add git+https://github.com/astral-sh/ruff
-```
-
-Specific branch
-
-```bash
-uv add git+https://...
-```
-
----
-
-# 14. Editable Install
-
-```bash
-uv add --editable .
-```
-
-Equivalent
-
-```
-pip install -e .
-```
-
----
-
-# 15. Dependency Tree
+## 9. See the dependency tree
 
 ```bash
 uv tree
 ```
 
-Shows
+**Output:**
 
 ```
-fastapi
- ├── starlette
- ├── pydantic
- └── anyio
+demo v0.1.0
+├── requests v2.34.2
+│   ├── certifi v2026.11.20
+│   ├── charset-normalizer v3.5.3
+│   ├── idna v3.22
+│   └── urllib3 v2.8.1
+└── pytest v9.2.0 (group: dev)
+    ├── iniconfig v2.3.1
+    ├── packaging v26.4
+    ├── pluggy v1.7.0
+    └── pygments v2.21.0
 ```
-
-Super useful.
 
 ---
 
-# 16. Updating Everything
+## 10. Scripts with their own dependencies
+
+A single script can list its own packages in a comment block. `uv run` installs them in a temporary environment, with no project and no `.venv`. This is great for automation scripts.
+
+```python
+# /// script
+# dependencies = [
+#     "requests",
+# ]
+# ///
+import requests
+
+print(requests.__name__, "is available")
+```
 
 ```bash
-uv lock --upgrade
-uv sync
+uv run fetch.py
 ```
+
+**Output:**
+
+```
+requests is available
+```
+
+Add a package to a script's block with `uv add --script fetch.py rich`.
 
 ---
 
-Update one package
+## 11. Workspaces (monorepos)
 
-```bash
-uv add openai@latest
-```
-
----
-
-# 17. Using Different Python Versions
-
-Run with
-
-```bash
-uv run --python 3.13 app.py
-```
-
-No switching environments.
-
----
-
-# 18. Reproducible Builds
-
-Commit
-
-```
-pyproject.toml
-
-uv.lock
-```
-
-Never commit
-
-```
-.venv
-```
-
-Everyone simply does
-
-```bash
-uv sync
-```
-
-Done.
-
----
-
-# 19. Workspaces (Monorepos)
-
-A powerful feature if you're working with multiple related packages.
-
-Example:
+A **workspace** is several related packages in one repo that share one lock file and can import each other, like Cargo (Rust) or npm workspaces.
 
 ```
 repo/
-│
 ├── pyproject.toml
 ├── apps/
 │   ├── api/
@@ -539,172 +280,100 @@ repo/
     └── ai/
 ```
 
-A workspace lets all packages share dependency resolution and local package references, similar to Cargo (Rust) or npm workspaces.
+In the root `pyproject.toml`:
 
----
-
-# 20. Useful Environment Variables
-
-Cache location
-
-```bash
-UV_CACHE_DIR=~/.cache/uv
-```
-
-Offline mode
-
-```bash
-UV_OFFLINE=1
-```
-
-Use a mirror
-
-```bash
-UV_INDEX_URL=https://...
+```toml
+[tool.uv.workspace]
+members = ["apps/*", "libs/*"]
 ```
 
 ---
 
-# 21. Cache Management
-
-See cache
+## 12. Cache and environment variables
 
 ```bash
-uv cache dir
+uv cache dir                  # where downloads are cached, e.g. /home/you/.cache/uv
+uv cache clean                # delete the cache
 ```
 
-Clean everything
-
-```bash
-uv cache clean
-```
+| Variable | What it does |
+| --- | --- |
+| `UV_CACHE_DIR=~/.cache/uv` | Change the cache location |
+| `UV_OFFLINE=1` | Never use the network |
+| `UV_INDEX_URL=https://...` | Use a package mirror. Newer uv prefers `UV_DEFAULT_INDEX`. |
 
 ---
 
-# 22. Running Scripts With Inline Dependencies
+## 13. Workflows
 
-One of the coolest features.
-
-```python
-# /// script
-# dependencies = [
-#     "requests",
-#     "rich"
-# ]
-# ///
-
-import requests
-```
-
-Run
-
-```bash
-uv run script.py
-```
-
-No virtual environment needed.
-
-Excellent for automation scripts.
-
----
-
-# 23. Common Project Workflow
+**Everyday project:**
 
 ```bash
 uv init
-
 uv add fastapi sqlalchemy openai
-
 uv add --dev pytest ruff mypy
-
 uv run uvicorn app:app --reload
-
 uv run pytest
-
 uv run ruff check .
-
 uv lock
-
 git add pyproject.toml uv.lock
 ```
 
----
-
-# 24. CI/CD Workflow
+**CI/CD** (fast, repeatable):
 
 ```bash
-uv sync --frozen
-
+uv sync --locked
 uv run pytest
-
 uv run ruff check .
-
 uv run mypy
 ```
 
-Fast, reproducible, and deterministic.
-
----
-
-# 25. AI/ML Project Workflow (Recommended)
-
-For AI projects like the ones you've been building with LangGraph, DeepAgents, vector stores, and OpenAI SDKs:
+**AI/ML project** (LangGraph, Deep Agents, OpenAI SDKs):
 
 ```bash
 uv init
-
 uv python pin 3.12
-
-uv add \
-    openai \
-    langchain \
-    langgraph \
-    fastapi \
-    uvicorn \
-    pydantic-settings
-
-uv add --dev \
-    pytest \
-    ruff \
-    mypy \
-    ipykernel
-
+uv add openai langchain langgraph fastapi uvicorn pydantic-settings
+uv add --dev pytest ruff mypy ipykernel
 uv sync
-
 uv run python main.py
 ```
 
----
-
-# Things You Probably Don't Need Anymore
-
-|Old Tool|Replace with|
-|---|---|
-|`pip install`|`uv add`|
-|`pip install -r`|`uv sync`|
-|`virtualenv`|`uv venv`|
-|`python -m venv`|`uv venv`|
-|`pip freeze`|`uv export`|
-|`pip-tools`|`uv lock`|
-|`pipx`|`uv tool` / `uvx`|
-|`pyenv`|`uv python`|
-|`python script.py`|`uv run script.py`|
-|`pip install -e .`|`uv add --editable .`|
+**What to commit:** `pyproject.toml`, `uv.lock` and `.python-version`. **Never commit** `.venv`. A teammate then just runs `uv sync`.
 
 ---
 
-## Tips that save time
+## Old tool → uv
 
-- Use `uv run ...` instead of activating virtual environments whenever possible.
-    
-- Prefer `uv add` over `uv pip install` for project dependencies so your `pyproject.toml` and `uv.lock` stay in sync.
-    
-- Commit `uv.lock` to version control for deterministic builds.
-    
-- Use `uvx` to try or run CLI tools without permanently installing them.
-    
-- Pin the Python version (`uv python pin`) so every developer and CI job uses the same interpreter.
-    
-- For CI, always use `uv sync --frozen` to ensure the environment exactly matches the lock file.
-    
+| Old | uv |
+| --- | --- |
+| `pip install` | `uv add` |
+| `pip install -r requirements.txt` | `uv sync` |
+| `virtualenv` / `python -m venv` | `uv venv` (or let `uv run` do it) |
+| `pip freeze` | `uv export` |
+| `pip-tools` | `uv lock` |
+| `pipx` | `uv tool` / `uvx` |
+| `pyenv` | `uv python` |
+| `python script.py` | `uv run script.py` |
+| `pip install -e .` | automatic for packaged projects; `uv add --editable <path>` for others |
 
+---
+
+## Common mistakes
+
+- **Using `uv pip install` in a uv project.** It installs the package but doesn't record it in `pyproject.toml` or `uv.lock`. Use `uv add`.
+- **Writing `uv add openai@latest`.** That is not valid: uv treats `latest` as a local path and fails. Use `uv add openai --upgrade-package openai` or `uv lock --upgrade-package openai`.
+- **Not committing `uv.lock`.** Teammates and CI then get different versions.
+- **Another project's venv still active.** uv warns `VIRTUAL_ENV=... does not match the project environment path .venv and will be ignored`. Run `deactivate`, or just ignore the warning, since `uv run` uses the project's `.venv` anyway.
+- **Expecting `src/` from a plain `uv init`.** You get `main.py`. Use `--lib` or `--package` for a `src/` layout.
+- **`uvx http` for httpie.** The package is `httpie`, so use `uvx --from httpie http`.
+- **Using `--frozen` in CI when you mean `--locked`.** `--frozen` won't notice a stale lock file; `--locked` fails loudly.
+
+## Quick recap
+
+- `uv init` → `uv add` → `uv run`. That is the whole daily loop.
+- `uv add` updates `pyproject.toml` and `uv.lock` for you. Commit both.
+- `uv sync` installs exactly the lock file. In CI, use `uv sync --locked`.
+- `uv python pin 3.12` fixes the Python version for everyone.
+- `uvx tool` runs a CLI tool once. `uv tool install` keeps it.
+- Scripts can carry their own dependencies in a `# /// script` block.

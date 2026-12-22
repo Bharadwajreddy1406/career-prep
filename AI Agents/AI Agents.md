@@ -35,6 +35,10 @@ Inside each topic folder, my own notes sit at the top level. Link collections an
 
 - [[NVIDIA OpenShell]]: a gateway that runs agents inside policy-controlled sandbox containers.
 
+## Voice agents
+
+- [[0_Voice to Voice Agents - Index|Voice to Voice Agents]]: agents you talk to: the types of speech-to-speech systems, how the STT → LLM → TTS pipeline streams, latency metrics, and notes on the Salesforce paper and AssemblyAI's guide.
+
 ## Agent harnesses
 
 - [[VS Code Copilot]]: the system prompt, tool definitions, and built-in Ask, Plan, and Explore agents used by GitHub Copilot in VS Code.

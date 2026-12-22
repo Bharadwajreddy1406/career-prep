@@ -17,11 +17,11 @@ This is the home page for everything I learn about Python. It covers language co
 ## Concepts
 
 - [[Decorators]]: how to wrap a function to add behaviour. It builds up to a tracing decorator that records start, end, duration, and errors, plus an async version for coroutines.
-- [[Async IO]]: how Python's `asyncio` event loop compares with other concurrency models, such as Go's goroutines, OS threads, and actors. It ends with the best resources for learning the event loop in depth.
+- [[Async IO]]: how the `asyncio` event loop runs many waiting tasks on one thread, with `gather` and blocking examples. It compares asyncio with Go's goroutines and channels, OS threads, and actors, and ends with the best resources for learning the event loop in depth.
 
 ## Tooling
 
-- [[uv - Python Package Manager]]: a cheat sheet for using `uv` instead of `pip`, `venv`, and `pyenv`.
+- [[uv - Python Package Manager]]: a cheat sheet for using `uv` instead of `pip`, `venv`, and `pyenv`, with real command output and common mistakes.
 
 ## Python in other notes
 
