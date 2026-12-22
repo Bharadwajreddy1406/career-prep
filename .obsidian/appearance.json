@@ -1,5 +1,7 @@
 {
   "accentColor": "#8a5cf8",
   "cssTheme": "",
-  "showRibbon": true
+  "showRibbon": true,
+  "interfaceFontFamily": "Noto Sans Cherokee,Ubuntu Sans",
+  "textFontFamily": "Ubuntu Sans"
 }
