@@ -36,9 +36,7 @@ Speech comes in and goes out, but inside, the model thinks in **text**. These mo
 
 Three separate models, chained one after another:
 
-```
-Speech ──► STT ──► text ──► LLM ──► text ──► TTS ──► Speech
-```
+![[voice-cascaded-pipeline.png]]
 
 - **STT** (speech-to-text, also called ASR): turns the caller's voice into text.
 - **LLM** (large language model): reads the text, calls tools and writes the reply.
@@ -79,3 +77,6 @@ Still cascaded, but the stages overlap to save time. For example, the LLM starts
 - Level 2 thinks in text inside one model (Qwen3-Omni): Thinker + Talker. The Talker can't be self-hosted at speed yet.
 - Level 3 chains STT → LLM → TTS: what production uses.
 - Pick cascaded today. Watch for a self-hostable Talker.
+
+
+https://arxiv.org/pdf/2603.05413  Salesforce Paper

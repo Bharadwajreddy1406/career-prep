@@ -26,9 +26,7 @@ There is more than one way to connect "hear → think → speak". This note comp
 
 Each stage finishes completely before the next starts.
 
-```
-[ STT: full transcript ] → [ LLM: full reply ] → [ TTS: full audio ] → caller hears it
-```
+![[voice-wait-vs-streaming.png]]
 
 **Example:** STT takes 500 ms, the LLM 1,000 ms, TTS 400 ms. The caller waits **1.9 s** in silence.
 

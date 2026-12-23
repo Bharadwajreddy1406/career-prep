@@ -33,15 +33,7 @@ How to run a speech-to-text model **inside your own AWS account** and stream liv
 
 ## How the data flows
 
-```
-Microphone (16 kHz, mono, 16-bit)
-   │  tiny chunks, ~50 ms each
-   ▼
-STT model on your SageMaker endpoint
-   │  small JSON messages
-   ▼
-Your code: shows partial text live, keeps the final text of each turn
-```
+![[voice-streaming-stt-flow.png]]
 
 The messages say things like "session started", "speech started", "here is a partial turn", "here is the final turn" and "session ended".
 
