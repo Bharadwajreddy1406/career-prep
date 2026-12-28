@@ -27,7 +27,8 @@ Start with the question in front of you.
 - **Which design should I build?** [[3_Voice Agent Architecture Patterns|Voice Agent Architecture Patterns]]: four ways to wire the pipeline, how to choose, and the orchestrator's five jobs.
 - **Why is my agent slow?** [[1_Voice Agent Latency Metrics|Voice Agent Latency Metrics]]: TTFT, TTFA, RTF, and a latency budget that shows which stage eats the time.
 - **Why does it mishear names and numbers?** [[1_Voice Agent Latency Metrics|Voice Agent Latency Metrics]] (accuracy section) and [[2_Article - How AI Voice Agents Work|How AI Voice Agents Work]]: word errors vs entity errors.
-- **How do the models work inside?** Section 3, LLM Architecture and Math: attention, tokens, MoE and serving math (coming).
+- **How does an LLM hear and speak audio?** [[1_Neural Audio Codecs|Neural Audio Codecs]]: encoder, VQ and RVQ tokens, semantic vs acoustic tokens, token rates and bitrate.
+- **How do the models work inside?** Section 3, LLM Architecture and Math: attention, MoE and serving math (coming).
 - **What do users hate, and what do builders struggle with?** [[5_Report - What Makes a Good Voice Agent (Builder Survey)|What Makes a Good Voice Agent]]: a survey of 455 builders. Repeating yourself is the #1 complaint, and accuracy is rated above cost.
 - **What did a real team measure?** [[1_Paper - Building Realtime Voice Agents from Scratch|Building Realtime Voice Agents from Scratch]]: a working pipeline at about 755 ms, and where the paper is weak.
 
@@ -52,12 +53,17 @@ Start here. Read in order.
 
 ## 3. LLM Architecture and Math
 
-The models inside a voice agent: how they work, with the math and formulas. **No notes yet.** Topics planned as I read:
+The models inside a voice agent: how they work, with the math and formulas.
+
+| # | Note | What you learn |
+| --- | --- | --- |
+| 3.1 | [[1_Neural Audio Codecs\|Neural Audio Codecs]] | How audio becomes tokens: autoencoder, VQ, RVQ, semantic vs acoustic tokens, token rate and bitrate math, how the LM handles several levels. |
+
+Topics planned as I read:
 
 - Transformers and attention (the core formula)
 - Tokens, embeddings and decoding
 - Mixture of experts (MoE), used by Qwen3-Omni
-- How speech becomes tokens (audio encoders, speech tokens)
 - Thinker / Talker models in detail
 - Serving math: KV cache, batching, why vLLM is fast
 
@@ -72,6 +78,7 @@ One note per paper, article, repo or report I read. The ideas from these are mer
 | 4.3 | [[3_Article - Choosing a Voice Agent Architecture\|Choosing a Voice Agent Architecture]] | Article |
 | 4.4 | [[4_Repo - Streaming Speech-to-Text on SageMaker\|Streaming Speech-to-Text on SageMaker]] | Code repo |
 | 4.5 | [[5_Report - What Makes a Good Voice Agent (Builder Survey)\|What Makes a Good Voice Agent (Builder Survey)]] | Survey report |
+| 4.6 | [[6_Article - Neural Audio Codecs Explained\|Neural Audio Codecs Explained]] | Article |
 
 ## 5. Resources
 

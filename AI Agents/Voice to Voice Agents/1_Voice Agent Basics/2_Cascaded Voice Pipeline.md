@@ -21,7 +21,7 @@ How a **cascaded** voice agent works: speech goes through STT, then an LLM, then
 | **TTS** (text-to-speech) | Speaks the reply | ElevenLabs, AssemblyAI TTS |
 | **Orchestration** | Runs the loop: whose turn it is, interruptions, history | Pipecat, LiveKit, or your own code |
 
-![[voice-cascaded-pipeline.png]]
+![Cascaded voice pipeline](../../../shared_Images/voice-cascaded-pipeline.png)
 
 ---
 
@@ -100,7 +100,7 @@ Newer detectors decide the end of a turn from the words *and* the audio, so they
 
 The agent is always in one of these states:
 
-![[voice-turn-state-machine.png]]
+![Turn state machine (animated)](../../../shared_Images/voice-turn-state-machine.gif)
 
 **Barge-in** is when the caller talks over the agent. The agent must stop its audio immediately (`SPEAKING → INTERRUPTED`) and go back to listening.
 

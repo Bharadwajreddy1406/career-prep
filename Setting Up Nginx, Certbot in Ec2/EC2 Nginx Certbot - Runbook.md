@@ -20,7 +20,7 @@ Want the "why" behind each step? Read [[Nginx and Certbot - How It Works]].
 
 ## The goal
 
-![[nginx-ec2-architecture.png]]
+![Nginx on EC2 architecture](../shared_Images/nginx-ec2-architecture.png)
 
 - **nginx** is a **reverse proxy**: a program that receives every request from the internet and forwards it to the right app on the server.
 - The apps listen only on `127.0.0.1` (the server itself), so the internet cannot reach them directly.

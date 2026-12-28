@@ -184,7 +184,7 @@ A **certificate** is a file signed by a trusted authority (here, Let's Encrypt) 
 
 To get one, you must **prove you control the domain**. Certbot does this with the **HTTP-01 challenge**: Let's Encrypt gives a secret token, your server publishes it over HTTP, and Let's Encrypt fetches it.
 
-![[certbot-http01-challenge.png]]
+![Certbot HTTP-01 challenge](../shared_Images/certbot-http01-challenge.png)
 
 Step by step:
 
@@ -228,7 +228,7 @@ The files in `live/` are symlinks to the newest version in `archive/`. After ren
 
 With `certbot certonly` (what the runbook uses), certbot **does not touch your nginx config**. It only creates certificate files. You change the config yourself in step 7.
 
-![[nginx-before-after-certbot.png]]
+![Nginx config before and after certbot](../shared_Images/nginx-before-after-certbot.png)
 
 **Before (HTTP only):**
 

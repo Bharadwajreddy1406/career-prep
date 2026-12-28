@@ -36,7 +36,7 @@ Speech comes in and goes out, but inside, the model thinks in **text**. These mo
 
 Three separate models, chained one after another:
 
-![[voice-cascaded-pipeline.png]]
+![Cascaded voice pipeline](../../../shared_Images/voice-cascaded-pipeline.png)
 
 - **STT** (speech-to-text, also called ASR): turns the caller's voice into text.
 - **LLM** (large language model): reads the text, calls tools and writes the reply.

@@ -26,7 +26,7 @@ There is more than one way to connect "hear → think → speak". This note comp
 
 Each stage finishes completely before the next starts.
 
-![[voice-wait-vs-streaming.png]]
+![Wait-for-each vs streaming timeline](../../../shared_Images/voice-wait-vs-streaming.gif)
 
 **Example:** STT takes 500 ms, the LLM 1,000 ms, TTS 400 ms. The caller waits **1.9 s** in silence.
 
