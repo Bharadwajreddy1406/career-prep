@@ -184,7 +184,7 @@ A **certificate** is a file signed by a trusted authority (here, Let's Encrypt) 
 
 To get one, you must **prove you control the domain**. Certbot does this with the **HTTP-01 challenge**: Let's Encrypt gives a secret token, your server publishes it over HTTP, and Let's Encrypt fetches it.
 
-![Certbot HTTP-01 challenge](../shared_Images/certbot-http01-challenge.png)
+![Certbot HTTP-01 challenge (animated)](../shared_Images/certbot-http01-challenge.gif)
 
 Step by step:
 
