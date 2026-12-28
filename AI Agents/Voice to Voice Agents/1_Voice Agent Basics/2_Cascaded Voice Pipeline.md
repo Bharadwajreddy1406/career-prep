@@ -29,6 +29,8 @@ How a **cascaded** voice agent works: speech goes through STT, then an LLM, then
 
 **Streaming** means each stage sends out small pieces as soon as it has them, instead of waiting for the whole result. The next stage starts work immediately, so the stages **overlap**.
 
+![One turn through a streaming pipeline (animated)](../../../shared_Images/voice-pipeline-live.svg)
+
 **Example** (the paper's own round numbers, for illustration):
 
 ```

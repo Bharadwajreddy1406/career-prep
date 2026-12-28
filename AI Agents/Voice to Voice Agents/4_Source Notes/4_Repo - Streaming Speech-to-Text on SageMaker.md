@@ -33,7 +33,7 @@ How to run a speech-to-text model **inside your own AWS account** and stream liv
 
 ## How the data flows
 
-![Streaming STT data flow](../../../shared_Images/voice-streaming-stt-flow.png)
+![Streaming STT data flow (animated)](../../../shared_Images/voice-streaming-stt-flow.gif)
 
 The messages say things like "session started", "speech started", "here is a partial turn", "here is the final turn" and "session ended".
 

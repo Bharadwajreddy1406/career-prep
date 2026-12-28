@@ -40,6 +40,6 @@ These rules apply to anyone who adds notes here, including AI agents working fro
    ```
 
 5. **Link the new note from its hub,** with a one-line summary in plain English.
-6. **Put images in `shared_Images`,** and embed them with `![[image name.png]]`.
+6. **Put images in `shared_Images`,** and embed them with a standard Markdown link and a relative path, such as `![Alt text](../shared_Images/name.svg)`, so they show on GitHub too. Animated diagrams are live SVGs (see `.claude/skills/live-diagrams`); everything uses the Manrope font.
 7. **Never store secrets.** API keys, tokens, and passwords must not go into any note, because this vault is pushed to GitHub.
 8. **Move or rename files inside Obsidian when you can.** Obsidian updates the links for you. If you move files from a terminal or a script, update every `[[link]]` to them by hand.

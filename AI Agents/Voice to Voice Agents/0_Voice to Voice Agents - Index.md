@@ -26,6 +26,7 @@ Start with the question in front of you.
 - **When has the caller finished talking?** [[4_Turn Detection and Endpointing|Turn Detection and Endpointing]]: silence timers vs content-aware detection, min/max silence, hard cases like phone numbers, and barge-in.
 - **Which design should I build?** [[3_Voice Agent Architecture Patterns|Voice Agent Architecture Patterns]]: four ways to wire the pipeline, how to choose, and the orchestrator's five jobs.
 - **Why is my agent slow?** [[1_Voice Agent Latency Metrics|Voice Agent Latency Metrics]]: TTFT, TTFA, RTF, and a latency budget that shows which stage eats the time.
+- **How do I debug a bad call?** [[2_Voice Agent Observability|Voice Agent Observability]]: the five things to record, linked by session and turn, and a per-turn trace.
 - **Why does it mishear names and numbers?** [[1_Voice Agent Latency Metrics|Voice Agent Latency Metrics]] (accuracy section) and [[2_Article - How AI Voice Agents Work|How AI Voice Agents Work]]: word errors vs entity errors.
 - **How does an LLM hear and speak audio?** [[1_Neural Audio Codecs|Neural Audio Codecs]]: encoder, VQ and RVQ tokens, semantic vs acoustic tokens, token rates and bitrate.
 - **How do the models work inside?** Section 3, LLM Architecture and Math: attention, MoE and serving math (coming).
@@ -50,6 +51,7 @@ Start here. Read in order.
 | # | Note | What you learn |
 | --- | --- | --- |
 | 2.1 | [[1_Voice Agent Latency Metrics\|Voice Agent Latency Metrics]] | TTFT, TTFB, TTFA, RTF, throughput, the latency budget, and accuracy metrics, with worked examples. |
+| 2.2 | [[2_Voice Agent Observability\|Voice Agent Observability]] | What to record on every call (audio, transcripts, LLM traces, tool calls, errors), how to link them, and a per-turn latency trace. |
 
 ## 3. LLM Architecture and Math
 

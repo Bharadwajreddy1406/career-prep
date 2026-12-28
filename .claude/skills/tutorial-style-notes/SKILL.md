@@ -103,8 +103,10 @@ For a topic with several notes:
 - Has `# Title` (no number prefix). Notes inside an indexed topic put a back-link on the next line: `[[0_<Topic> - Index|← Index]]`.
 - Images go in `shared_Images/`. Embed them with a **standard Markdown link and a relative path**, for example `![Turn states](../../../shared_Images/voice-turn-state-machine.gif)`, with spaces written as `%20`. This form shows in Obsidian **and** on GitHub; Obsidian's `![[name.png]]` doesn't render on GitHub.
 - **Font: Manrope in every image**, static or animated. No serif, italic or mono fonts in diagrams.
-- Replace ASCII flow and state diagrams with images: **static PNGs** (diagram-design skill, dark skin) for structure, and **GIFs** where motion teaches something (a timeline filling, a state moving, words arriving).
-- GIFs: same dark palette, under about 1 MB, looping with a pause on the last frame. Render the frames with Playwright and encode with `ffmpeg`. With no sudo, get `ffmpeg` from the `imageio-ffmpeg` pip package; the pip package called `ffmpeg` has no binary.
+- Replace ASCII flow and state diagrams with images:
+  - **Live animated SVGs** (the `live-diagrams` skill) for anything that moves: pipelines, request flows, state walks. They have flowing dashes, travelling packets, cards that build in and captions, they're perfectly smooth, and they play in Obsidian and on GitHub.
+  - **Static PNGs** (diagram-design skill, dark skin) for pure structure.
+- GIFs are only a fallback where an SVG can't be shown. Render them from the live SVG with `live-diagrams/scripts/render_gif.py`. With no sudo, `ffmpeg` comes from the `imageio-ffmpeg` pip package; the pip package called `ffmpeg` has no binary.
 - No video files (`.mp4`): they don't play inline on GitHub and make the repo heavy.
 - No secrets, real customer domains, IPs, emails or internal hostnames. Use example values (`example.com`, `you@example.com`, `<your server IP>`).
 

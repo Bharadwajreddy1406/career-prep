@@ -101,7 +101,7 @@ Both look identical to a timer.
 
 ## How a hybrid detector works
 
-![How a turn ends](../../../shared_Images/endpointing-decision.png)
+![How a turn ends (animated)](../../../shared_Images/endpointing-decision.gif)
 
 1. **VAD** notices the caller went quiet and starts a timer.
 2. After a short **min_silence** (often 100 to 500 ms), it runs an **end-of-turn check**: do the words and tone sound like a finished thought?

@@ -85,6 +85,8 @@ The encoder **downsamples time**. For example, it turns every 128 samples into o
 
 Each frame becomes **one token per level**. Two levels with 1,024 centers each give 1,024 × 1,024 ≈ **1 million combinations**, while storing only 2,048 centers.
 
+![RVQ step by step (animated)](../../../shared_Images/codec-rvq-steps.gif)
+
 ### Example: two-level RVQ on one frame
 
 ```python
